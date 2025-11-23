@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>perikanan</class>
+ <widget class="QMainWindow" name="perikanan">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>perikanan</string>
+  </property>
+  <widget class="QWidget" name="centralwidget"/>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>18</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuHalaman">
+    <property name="title">
+     <string>Halaman</string>
+    </property>
+    <addaction name="separator"/>
+    <addaction name="actionJenis_Ikan"/>
+    <addaction name="actionKolam"/>
+    <addaction name="actionPemeliharaan"/>
+    <addaction name="actionPanen"/>
+   </widget>
+   <addaction name="menuHalaman"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionJenis_Ikan">
+   <property name="text">
+    <string>Jenis Ikan</string>
+   </property>
+  </action>
+  <action name="actionPemeliharaan">
+   <property name="text">
+    <string>Pemeliharaan</string>
+   </property>
+  </action>
+  <action name="actionPanen">
+   <property name="text">
+    <string>Panen</string>
+   </property>
+  </action>
+  <action name="actionKolam">
+   <property name="text">
+    <string>Kolam</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+.env/
+
+# Qt / PySide6 auto generated
+*.dll
+*.pak
+*.pyd
+*.exe
+*.so
+
+# QtCreator / PySide6 cache
+.qtc/
+.qtcreator/
+*.pro.user
+*.autosave
+*.qtds
+*.qmlc
+*.jsc

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>417</width>
+    <height>371</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <widget class="QWidget" name="formLayoutWidget">
+   <property name="geometry">
+    <rect>
+     <x>80</x>
+     <y>30</y>
+     <width>271</width>
+     <height>114</height>
+    </rect>
+   </property>
+   <layout class="QFormLayout" name="formLayout">
+    <item row="0" column="0">
+     <widget class="QLabel" name="idIkanLabel">
+      <property name="text">
+       <string>Id Ikan</string>
+      </property>
+     </widget>
+    </item>
+    <item row="0" column="1">
+     <widget class="QLineEdit" name="lineID"/>
+    </item>
+    <item row="1" column="0">
+     <widget class="QLabel" name="namaIkanLabel">
+      <property name="text">
+       <string>Nama Ikan</string>
+      </property>
+     </widget>
+    </item>
+    <item row="1" column="1">
+     <widget class="QLineEdit" name="lineNama"/>
+    </item>
+    <item row="2" column="0">
+     <widget class="QLabel" name="pakanLabel">
+      <property name="text">
+       <string>Pakan</string>
+      </property>
+     </widget>
+    </item>
+    <item row="2" column="1">
+     <widget class="QComboBox" name="cbPakan">
+      <item>
+       <property name="text">
+        <string>Pelet</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Daging Giling</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Campuran</string>
+       </property>
+      </item>
+     </widget>
+    </item>
+    <item row="3" column="0">
+     <widget class="QLabel" name="jenisAirLabel">
+      <property name="text">
+       <string>Jenis Air</string>
+      </property>
+     </widget>
+    </item>
+    <item row="3" column="1">
+     <widget class="QComboBox" name="cbAir">
+      <item>
+       <property name="text">
+        <string>Tawar</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Sungai</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Laut</string>
+       </property>
+      </item>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QPushButton" name="btnSimpan">
+   <property name="geometry">
+    <rect>
+     <x>80</x>
+     <y>140</y>
+     <width>56</width>
+     <height>18</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Simpan</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="btnEdit">
+   <property name="geometry">
+    <rect>
+     <x>140</x>
+     <y>140</y>
+     <width>56</width>
+     <height>18</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Edit</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="btnHapus">
+   <property name="geometry">
+    <rect>
+     <x>200</x>
+     <y>140</y>
+     <width>56</width>
+     <height>18</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Hapus</string>
+   </property>
+  </widget>
+  <widget class="QTableWidget" name="tableIkan">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>220</y>
+     <width>291</width>
+     <height>192</height>
+    </rect>
+   </property>
+   <column>
+    <property name="text">
+     <string>Id Ikan</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Nama Ikan</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Pakan</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Jenis Air</string>
+    </property>
+   </column>
+  </widget>
+  <widget class="QLineEdit" name="lineFilter">
+   <property name="geometry">
+    <rect>
+     <x>82</x>
+     <y>180</y>
+     <width>271</width>
+     <height>20</height>
+    </rect>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
