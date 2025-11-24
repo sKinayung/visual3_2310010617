@@ -8,7 +8,7 @@ class crud_ikan:
             host = 'localhost',
             user = 'root',
             password = '',
-            database = 'perikanan'
+            database = 'visual3_2310010617'
         )
 
     def simpanIkan(self, id, namaIkan, pakan, jenisAir):
@@ -48,7 +48,7 @@ class crud_kolam:
             host = 'localhost',
             user = 'root',
             password = '',
-            database = 'perikanan'
+            database = 'visual3_2310010617'
         )
 
     def simpanKolam(self, id, namaKolam, kapasitas, luas, jenisAir):
@@ -89,7 +89,7 @@ class crud_pemeliharaan:
             host = 'localhost',
             user = 'root',
             password = '',
-            database = 'perikanan'
+            database = 'visual3_2310010617'
         )
 
     def simpanPemeliharaan(self, id, kolam, jenis):
@@ -129,7 +129,7 @@ class crud_panen:
             host = 'localhost',
             user = 'root',
             password = '',
-            database = 'perikanan'
+            database = 'visual3_2310010617'
         )
 
     def simpanPanen(self, id, kolam, ikan, jumlah, berat):
