@@ -2,4 +2,4 @@
 name = "PySide Widgets Project"
 
 [tool.pyside6-project]
-files = ["crud.py", "form.ui", "formIkan.ui", "formKolam.ui", "formPanen.ui", "formPemeliharaan.ui", "ikan.py", "kolam.py", "panen.py", "pemeliharaan.py", "perikanan.py"]
+files = ["crud.py", "form.ui", "formIkan.ui", "formKolam.ui", "formPanen.ui", "formPemeliharaan.ui", "ikan.py", "kolam.py", "panen.py", "pemeliharaan.py", "perikanan.py", "uji_koding.py", "uji_koding.ui"]

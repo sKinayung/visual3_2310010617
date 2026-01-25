@@ -1,5 +1,7 @@
 import sys
-from PySide6.QtWidgets import QApplication, QWidget, QTableWidgetItem, QMessageBox
+from PySide6.QtWidgets import QApplication, QWidget, QTableWidgetItem, QMessageBox, QFileDialog
+from PySide6.QtPrintSupport import QPrinter
+from PySide6.QtGui import QPageSize, QPageLayout, QTextDocument
 from PySide6.QtUiTools import QUiLoader
 from PySide6.QtCore import QFile
 from crud import crud_kolam
@@ -24,6 +26,7 @@ class kolam(QWidget):
         self.formKolam.btnHapus.clicked.connect(self.aksiHapusKolam)
         self.tampilDataKolam()
         self.formKolam.lineFilter.textChanged.connect(self.filterKolam)
+        self.formKolam.btnCetak.clicked.connect(self.cetakPDF)
 
     def aksiSimpanKolam(self):
         if not self.formKolam.lineID.text().strip():
@@ -116,3 +119,88 @@ class kolam(QWidget):
             self.formKolam.tableKolam.setItem(i,2,QTableWidgetItem(str(baris["kapasitas_ikan"])))
             self.formKolam.tableKolam.setItem(i,3,QTableWidgetItem(str(baris["luas_m2"])))
             self.formKolam.tableKolam.setItem(i,4,QTableWidgetItem(str(baris["jenis_air"])))
+
+    def cetakPDF(self):
+        path, _ = QFileDialog.getSaveFileName(
+            self,
+            "Simpan PDF",
+            "laporan_data_kolam.pdf",
+            "PDF Files (*.pdf)"
+        )
+        if not path:
+            return
+
+        # === PRINTER ===
+        printer = QPrinter(QPrinter.HighResolution)
+        printer.setOutputFormat(QPrinter.PdfFormat)
+        printer.setOutputFileName(path)
+        printer.setPageSize(QPageSize(QPageSize.A4))
+        printer.setPageOrientation(QPageLayout.Portrait)
+
+        table = self.formKolam.tableKolam
+        rows = table.rowCount()
+        cols = table.columnCount()
+
+        # === HTML ===
+        html = """
+        <html>
+        <head>
+        <style>
+            body {
+                font-family: "Times New Roman";
+                font-size: 11pt;
+            }
+            h2 {
+                text-align: center;
+            }
+            table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+            th, td {
+                border: 1px solid black;
+                padding: 6px;
+            }
+            th {
+                background-color: #f0f0f0;
+                text-align: center;
+            }
+        </style>
+        </head>
+        <body>
+            <h2>LAPORAN DATA KOLAM</h2>
+            <table>
+                <tr>
+        """
+
+        # Header kolom
+        for c in range(cols):
+            header = table.horizontalHeaderItem(c).text()
+            html += f"<th>{header}</th>"
+        html += "</tr>"
+
+        # Data tabel
+        for r in range(rows):
+            html += "<tr>"
+            for c in range(cols):
+                item = table.item(r, c)
+                html += f"<td>{item.text() if item else ''}</td>"
+            html += "</tr>"
+
+        html += """
+            </table>
+        </body>
+        </html>
+        """
+
+        # === CETAK ===
+        doc = QTextDocument()
+        doc.setHtml(html)
+        doc.print_(printer)
+
+        QMessageBox.information(
+            self,
+            "Sukses",
+            "PDF laporan data kolam berhasil dibuat"
+        )
+

@@ -32,6 +32,8 @@ class Ui_perikanan(object):
         self.actionPanen.setObjectName(u"actionPanen")
         self.actionKolam = QAction(perikanan)
         self.actionKolam.setObjectName(u"actionKolam")
+        self.actionUji = QAction(perikanan)
+        self.actionUji.setObjectName(u"actionUji")
         self.centralwidget = QWidget(perikanan)
         self.centralwidget.setObjectName(u"centralwidget")
         perikanan.setCentralWidget(self.centralwidget)
@@ -51,6 +53,7 @@ class Ui_perikanan(object):
         self.menuHalaman.addAction(self.actionKolam)
         self.menuHalaman.addAction(self.actionPemeliharaan)
         self.menuHalaman.addAction(self.actionPanen)
+        self.menuHalaman.addAction(self.actionUji)
 
         self.retranslateUi(perikanan)
 
@@ -63,6 +66,7 @@ class Ui_perikanan(object):
         self.actionPemeliharaan.setText(QCoreApplication.translate("perikanan", u"Pemeliharaan", None))
         self.actionPanen.setText(QCoreApplication.translate("perikanan", u"Panen", None))
         self.actionKolam.setText(QCoreApplication.translate("perikanan", u"Kolam", None))
+        self.actionUji.setText(QCoreApplication.translate("perikanan", u"Uji Koding", None))
         self.menuHalaman.setTitle(QCoreApplication.translate("perikanan", u"Halaman", None))
     # retranslateUi
 

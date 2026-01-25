@@ -114,6 +114,9 @@ class Ui_Form(object):
         self.tablePanen.setHorizontalHeaderItem(4, __qtablewidgetitem4)
         self.tablePanen.setObjectName(u"tablePanen")
         self.tablePanen.setGeometry(QRect(80, 210, 311, 192))
+        self.btnCetak = QPushButton(Form)
+        self.btnCetak.setObjectName(u"btnCetak")
+        self.btnCetak.setGeometry(QRect(260, 180, 56, 18))
 
         self.retranslateUi(Form)
 
@@ -141,5 +144,6 @@ class Ui_Form(object):
         ___qtablewidgetitem3.setText(QCoreApplication.translate("Form", u"Ikan", None));
         ___qtablewidgetitem4 = self.tablePanen.horizontalHeaderItem(4)
         ___qtablewidgetitem4.setText(QCoreApplication.translate("Form", u"Berat Total", None));
+        self.btnCetak.setText(QCoreApplication.translate("Form", u"Cetak", None))
     # retranslateUi
 

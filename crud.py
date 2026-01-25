@@ -109,7 +109,7 @@ class crud_pemeliharaan:
     def hapusPemeliharaan(self, id):
         aksiCur = self.koneksi.cursor()
         aksiCur.execute("DELETE FROM pemeliharaan WHERE id_pemeliharaan=%s",
-        (id))
+        (id,))
         self.koneksi.commit()
         aksiCur.close()
 
@@ -149,7 +149,7 @@ class crud_panen:
     def hapusPanen(self, id):
         aksiCur = self.koneksi.cursor()
         aksiCur.execute("DELETE FROM panen WHERE id_panen=%s",
-        (id))
+        (id,))
         self.koneksi.commit()
         aksiCur.close()
 
@@ -163,3 +163,25 @@ class crud_panen:
         aksiCur.execute("SELECT * FROM panen WHERE nama_kolam LIKE %s",[f"%{cari}%"])
         return aksiCur.fetchall()
 
+class ujiKoding:
+    def __init__(self):
+        self.koneksi = mysql.connector.connect(
+            host = 'localhost',
+            user = 'root',
+            password = '',
+            database = 'uji_koding'
+        )
+
+    def simpanBarang(self, id, namaBarang, hargaBarang):
+        aksiCur = self.koneksi.cursor()
+        aksiCur.execute("INSERT INTO barang (kode_barang, nama_barang, harga) VALUE (%s,%s,%s)",
+        (id, namaBarang, hargaBarang))
+        self.koneksi.commit()
+        aksiCur.close()
+
+    def hapusBarang(self, id):
+        aksiCur = self.koneksi.cursor()
+        aksiCur.execute("DELETE FROM barang WHERE kode_barang=%s",
+        (id))
+        self.koneksi.commit()
+        aksiCur.close()

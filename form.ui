@@ -32,6 +32,7 @@
     <addaction name="actionKolam"/>
     <addaction name="actionPemeliharaan"/>
     <addaction name="actionPanen"/>
+    <addaction name="actionUji"/>
    </widget>
    <addaction name="menuHalaman"/>
   </widget>
@@ -54,6 +55,11 @@
   <action name="actionKolam">
    <property name="text">
     <string>Kolam</string>
+   </property>
+  </action>
+  <action name="actionUji">
+   <property name="text">
+    <string>Uji Koding</string>
    </property>
   </action>
  </widget>

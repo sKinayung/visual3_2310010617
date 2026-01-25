@@ -1,5 +1,7 @@
 import sys
-from PySide6.QtWidgets import QApplication, QWidget, QTableWidgetItem, QMessageBox
+from PySide6.QtWidgets import QApplication, QWidget, QTableWidgetItem, QMessageBox, QFileDialog
+from PySide6.QtPrintSupport import QPrinter
+from PySide6.QtGui import QPainter, QPageSize, QPageLayout, QTextDocument
 from PySide6.QtUiTools import QUiLoader
 from PySide6.QtCore import QFile
 from crud import crud_ikan
@@ -25,6 +27,8 @@ class ikan(QWidget):
                 self.formIkan.btnHapus.clicked.connect(self.aksiHapusIkan)
                 self.tampilDataIkan()
                 self.formIkan.lineFilter.textChanged.connect(self.filterIkan)
+                self.formIkan.btnCetak.clicked.connect(self.cetakPDF)
+
 
         def aksiSimpanIkan(self):
                 if not self.formIkan.lineID.text().strip():
@@ -95,3 +99,76 @@ class ikan(QWidget):
                                 self.formIkan.tableIkan.setItem(i,1,QTableWidgetItem(str(baris["nama_ikan"])))
                                 self.formIkan.tableIkan.setItem(i,2,QTableWidgetItem(str(baris["pakan"])))
                                 self.formIkan.tableIkan.setItem(i,3,QTableWidgetItem(str(baris["jenis_air"])))
+
+        def cetakPDF(self):
+            path, _ = QFileDialog.getSaveFileName(
+                self, "Simpan PDF", "laporan_data_ikan.pdf", "PDF Files (*.pdf)"
+            )
+            if not path:
+                return
+
+            # === PRINTER ===
+            printer = QPrinter(QPrinter.HighResolution)
+            printer.setOutputFormat(QPrinter.PdfFormat)
+            printer.setOutputFileName(path)
+            printer.setPageSize(QPageSize(QPageSize.A4))
+            printer.setPageOrientation(QPageLayout.Portrait)
+
+            # === BUILD HTML ===
+            table = self.formIkan.tableIkan
+            rows = table.rowCount()
+            cols = table.columnCount()
+
+            html = """
+            <html>
+            <head>
+            <style>
+                body { font-family: "Times New Roman"; font-size: 11pt; }
+                h2 { text-align: center; }
+                table { border-collapse: collapse; width: 100%; }
+                th, td {
+                    border: 1px solid black;
+                    padding: 6px;
+                    text-align: left;
+                }
+                th {
+                    background-color: #f0f0f0;
+                    text-align: center;
+                }
+            </style>
+            </head>
+            <body>
+                <h2>LAPORAN DATA IKAN</h2>
+                <table>
+                    <tr>
+            """
+
+            # Header
+            for c in range(cols):
+                html += f"<th>{table.horizontalHeaderItem(c).text()}</th>"
+            html += "</tr>"
+
+            # Data
+            for r in range(rows):
+                html += "<tr>"
+                for c in range(cols):
+                    item = table.item(r, c)
+                    html += f"<td>{item.text() if item else ''}</td>"
+                html += "</tr>"
+
+            html += """
+                </table>
+            </body>
+            </html>
+            """
+
+            # === CETAK ===
+            doc = QTextDocument()
+            doc.setHtml(html)
+            doc.print_(printer)
+
+
+            QMessageBox.information(self, "Sukses", "PDF berhasil dibuat dengan rapi")
+
+
+

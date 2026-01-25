@@ -26,7 +26,7 @@ class Ui_Form(object):
         Form.resize(417, 371)
         self.formLayoutWidget = QWidget(Form)
         self.formLayoutWidget.setObjectName(u"formLayoutWidget")
-        self.formLayoutWidget.setGeometry(QRect(80, 30, 271, 114))
+        self.formLayoutWidget.setGeometry(QRect(80, 30, 271, 101))
         self.formLayout = QFormLayout(self.formLayoutWidget)
         self.formLayout.setObjectName(u"formLayout")
         self.formLayout.setContentsMargins(0, 0, 0, 0)
@@ -101,6 +101,9 @@ class Ui_Form(object):
         self.lineFilter = QLineEdit(Form)
         self.lineFilter.setObjectName(u"lineFilter")
         self.lineFilter.setGeometry(QRect(82, 180, 271, 20))
+        self.btnCetak = QPushButton(Form)
+        self.btnCetak.setObjectName(u"btnCetak")
+        self.btnCetak.setGeometry(QRect(260, 140, 56, 18))
 
         self.retranslateUi(Form)
 
@@ -132,5 +135,6 @@ class Ui_Form(object):
         ___qtablewidgetitem2.setText(QCoreApplication.translate("Form", u"Pakan", None));
         ___qtablewidgetitem3 = self.tableIkan.horizontalHeaderItem(3)
         ___qtablewidgetitem3.setText(QCoreApplication.translate("Form", u"Jenis Air", None));
+        self.btnCetak.setText(QCoreApplication.translate("Form", u"Cetak", None))
     # retranslateUi
 

@@ -86,6 +86,9 @@ class Ui_Form(object):
         self.tablePemeliharaan.setHorizontalHeaderItem(2, __qtablewidgetitem2)
         self.tablePemeliharaan.setObjectName(u"tablePemeliharaan")
         self.tablePemeliharaan.setGeometry(QRect(60, 170, 301, 192))
+        self.btnCetak = QPushButton(Form)
+        self.btnCetak.setObjectName(u"btnCetak")
+        self.btnCetak.setGeometry(QRect(270, 110, 56, 18))
 
         self.retranslateUi(Form)
 
@@ -110,5 +113,6 @@ class Ui_Form(object):
         ___qtablewidgetitem1.setText(QCoreApplication.translate("Form", u"Kolam", None));
         ___qtablewidgetitem2 = self.tablePemeliharaan.horizontalHeaderItem(2)
         ___qtablewidgetitem2.setText(QCoreApplication.translate("Form", u"Jenis Pemeliharaan", None));
+        self.btnCetak.setText(QCoreApplication.translate("Form", u"Cetak", None))
     # retranslateUi
 

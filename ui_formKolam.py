@@ -100,7 +100,7 @@ class Ui_Form(object):
 
         self.lineFilter = QLineEdit(Form)
         self.lineFilter.setObjectName(u"lineFilter")
-        self.lineFilter.setGeometry(QRect(50, 210, 381, 20))
+        self.lineFilter.setGeometry(QRect(50, 240, 381, 20))
         self.tableKolam = QTableWidget(Form)
         if (self.tableKolam.columnCount() < 5):
             self.tableKolam.setColumnCount(5)
@@ -115,7 +115,10 @@ class Ui_Form(object):
         __qtablewidgetitem4 = QTableWidgetItem()
         self.tableKolam.setHorizontalHeaderItem(4, __qtablewidgetitem4)
         self.tableKolam.setObjectName(u"tableKolam")
-        self.tableKolam.setGeometry(QRect(50, 241, 381, 191))
+        self.tableKolam.setGeometry(QRect(50, 270, 381, 191))
+        self.btnCetak = QPushButton(Form)
+        self.btnCetak.setObjectName(u"btnCetak")
+        self.btnCetak.setGeometry(QRect(50, 210, 56, 18))
 
         self.retranslateUi(Form)
 
@@ -146,5 +149,6 @@ class Ui_Form(object):
         ___qtablewidgetitem3.setText(QCoreApplication.translate("Form", u"Luas", None));
         ___qtablewidgetitem4 = self.tableKolam.horizontalHeaderItem(4)
         ___qtablewidgetitem4.setText(QCoreApplication.translate("Form", u"Jenis Air", None));
+        self.btnCetak.setText(QCoreApplication.translate("Form", u"Cetak", None))
     # retranslateUi
 

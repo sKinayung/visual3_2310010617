@@ -7,6 +7,7 @@ from ikan import ikan
 from kolam import kolam
 from pemeliharaan import pemeliharaan
 from panen import panen
+from uji_koding import barang
 
 class perikanan(QMainWindow):
     def __init__(self, parent=None):
@@ -46,6 +47,10 @@ class perikanan(QMainWindow):
 
     def bukaPanen(self):
         self.tampil=panen()
+        self.tampil.show()
+
+    def bukaUji(self):
+        self.tampil=barang()
         self.tampil.show()
 
 if __name__ == "__main__":
